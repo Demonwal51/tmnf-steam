@@ -1,0 +1,15 @@
+[package]
+name = "tmnf-steam"
+version = "1.0.0"
+edition = "2021"
+build = "build.rs"
+
+# Aucune dependance externe : tout passe par l'API Windows (user32, gdi32, shell32).
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

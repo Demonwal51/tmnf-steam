@@ -1,0 +1,20 @@
+﻿TMNF via Steam - interface (Rust, sans dependance) + journal
+
+Utilisation : double-clic sur TMNF-Steam.exe (un seul fichier, a mettre n'importe ou).
+  - "Je suis l'hote" / "Je suis l'invite" : lance le tunnel Steam (Steam P2P Adapter) et TrackMania.
+  - "Solo" : lance seulement le jeu. "Arreter" coupe le tunnel. "Ouvrir les journaux" ouvre le dossier des logs.
+  - Aucune fenetre console : tout s'affiche dans le journal de l'interface.
+  - Au premier lancement, l'interface demande l'autorisation de telecharger l'outil de tunnel (1,1 Mo, GitHub).
+
+Dossier de travail : Documents\TMNF-Steam (outil, logs). Le journal le plus recent : logs\tmnf-steam-*.log.
+Si ca ne marche pas : envoie ce fichier (et logs\outil-*.txt si present).
+
+Etapes (le script les affiche aussi) :
+  Hote : cree une partie reseau sur le port 2350 dans TrackMania, invite ton ami dans Steam (2 invitations : UDP et TCP).
+  Invite : accepte les invitations Steam ; quand le journal dit "You can now connect to 127.0.0.1:2350",
+           rejoins 127.0.0.1:2350 dans TrackMania.
+Limites : 2 joueurs maximum (limite de l'outil), non teste a deux.
+
+Recompiler : cd gui ; cargo build --release  (le script tmnf-steam.ps1 est integre a l'exe).
+
+Fermeture : fermer TrackMania arrete le tunnel et ferme l'interface ; fermer l'interface arrete le tunnel et ferme TrackMania (confirmation demandee). Si l'interface plante, Windows tue le tunnel avec elle.
